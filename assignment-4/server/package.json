@@ -1,0 +1,21 @@
+{
+  "name": "te-store-api",
+  "version": "1.0.0",
+  "description": "teenage engineering store: Express + MongoDB REST API with JWT login, and a plain-JavaScript frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.0"
+  },
+  "license": "MIT"
+}
