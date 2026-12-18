@@ -1,0 +1,61 @@
+<main class="container mt-4">
+  <a href="/">← back to store</a>
+  <h1 class="mt-3 mb-4">Your cart</h1>
+
+  <div id="load-error" class="alert alert-danger d-none">Could not load the product data. Please refresh the page.</div>
+  <div id="order-success" class="alert alert-success d-none" role="status"></div>
+
+  <div id="cart-empty" class="alert alert-secondary d-none">
+    Your cart is empty. <a href="/#products">Browse the products</a>.
+  </div>
+
+  <div id="cart-content" class="d-none">
+    <div class="table-responsive bg-white border rounded">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col" class="text-end">Subtotal</th>
+            <th scope="col"><span class="visually-hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="cart-rows"></tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" scope="row" class="text-end">Total (<span id="cart-items-count">0</span> items)</th>
+            <th class="text-end price fs-5" id="cart-total">Rs. 0</th>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button type="button" class="btn btn-outline-danger btn-sm mt-2" id="clear-cart">Clear cart</button>
+
+    <h2 class="fs-4 mt-5 mb-3">Checkout</h2>
+    <form id="checkout-form" class="bg-white border rounded p-3 p-md-4" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Full name</label>
+        <input type="text" id="name" name="name" class="form-control" autocomplete="name">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="text" id="email" name="email" class="form-control" autocomplete="email" inputmode="email">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input type="text" id="phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="0300-1234567">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea id="address" name="address" class="form-control" rows="2" autocomplete="street-address"></textarea>
+        <div class="invalid-feedback"></div>
+      </div>
+      <button type="submit" class="btn btn-warning btn-lg">Place order</button>
+    </form>
+  </div>
+</main>
