@@ -1,0 +1,17 @@
+{
+  "name": "te-store-final",
+  "version": "1.0.0",
+  "description": "Lab Final: teenage engineering store served by Express, EJS and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.15"
+  }
+}
