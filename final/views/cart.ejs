@@ -16,6 +16,7 @@
               <th>Price</th>
               <th>Quantity</th>
               <th>Line total</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -24,13 +25,27 @@
               <td><img src="<%= item.product.image || '/images/no-image.svg' %>" class="cart-img" alt="<%= item.product.name %>"></td>
               <td><a class="text-reset" href="/products/<%= item.product._id %>"><%= item.product.name %></a></td>
               <td class="price">Rs. <%= item.product.price.toFixed(2) %></td>
-              <td><%= item.qty %></td>
+              <td>
+                <form class="d-flex justify-content-center gap-2" action="/cart/update/<%= item.product._id %>" method="post">
+                  <input type="number" name="qty" class="form-control qty-input" value="<%= item.qty %>" required aria-label="Quantity of <%= item.product.name %>">
+                  <button type="submit" class="btn btn-warning">Update</button>
+                </form>
+              </td>
               <td class="price">Rs. <%= item.lineTotal.toFixed(2) %></td>
+              <td>
+                <form action="/cart/remove/<%= item.product._id %>" method="post">
+                  <button type="submit" class="btn btn-outline-danger">Remove</button>
+                </form>
+              </td>
             </tr>
             <% }) %>
           </tbody>
         </table>
       </div>
+
+      <form class="mb-3" action="/cart/clear" method="post">
+        <button type="submit" class="btn btn-outline-dark">Clear cart</button>
+      </form>
 
       <div class="row justify-content-end">
         <div class="col-12 col-md-5 col-lg-4">
