@@ -2,6 +2,7 @@ require('dotenv').config({ quiet: true });
 
 const path = require('path');
 const express = require('express');
+const connectDB = require('./config/db');
 const shopRoutes = require('./routes/shop');
 
 const app = express();
@@ -15,6 +16,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', shopRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+// Start listening only after the database is connected
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
 });
