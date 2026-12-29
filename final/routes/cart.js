@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { Q } = require('../config/rules');
+const { Q, T, SHIPPING } = require('../config/rules');
 
 const router = express.Router();
 
@@ -31,6 +31,28 @@ function limitMessage(product) {
   const reason = product.stock < Q ? `only ${product.stock} in stock` : `the limit is ${Q} per product`;
   return `You can have at most ${limitFor(product)} of ${product.name} in your cart (${reason}).`;
 }
+
+// Money is rounded to 2 decimals to avoid results like 5199.999999
+const round = (amount) => Math.round(amount * 100) / 100;
+
+// Cart page
+router.get('/', async (req, res) => {
+  const cart = req.session.cart || [];
+
+  // One query for all the products in the cart
+  const products = await Product.find({ _id: { $in: cart.map((i) => i.productId) } });
+
+  const items = cart
+    .map((i) => ({ product: products.find((p) => p.id === i.productId), qty: i.qty }))
+    .filter((i) => i.product)
+    .map((i) => ({ ...i, lineTotal: round(i.product.price * i.qty) }));
+
+  const subtotal = round(items.reduce((sum, i) => sum + i.lineTotal, 0));
+  const shipping = subtotal >= T ? 0 : SHIPPING;
+  const total = round(subtotal + shipping);
+
+  res.render('cart', { title: 'Cart - teenage engineering', items, subtotal, shipping, total });
+});
 
 // Add to cart
 router.post('/add/:id', async (req, res) => {
