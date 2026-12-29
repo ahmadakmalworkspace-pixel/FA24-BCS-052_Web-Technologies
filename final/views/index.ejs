@@ -19,7 +19,13 @@
               <a class="text-reset text-decoration-none" href="/products/<%= product._id %>"><%= product.name %></a>
             </h5>
             <p class="price">Rs. <%= product.price.toFixed(2) %></p>
-            <button class="btn btn-warning">Add to Cart</button>
+            <form action="/cart/add/<%= product._id %>" method="post">
+              <% if (product.stock > 0) { %>
+                <button type="submit" class="btn btn-warning">Add to Cart</button>
+              <% } else { %>
+                <button type="submit" class="btn btn-secondary" disabled>Out of stock</button>
+              <% } %>
+            </form>
           </div>
         </div>
       </div>

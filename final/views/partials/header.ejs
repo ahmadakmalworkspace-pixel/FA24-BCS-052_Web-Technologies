@@ -29,3 +29,12 @@
       </div>
     </nav>
   </header>
+
+  <div class="container mt-3">
+    <% flash.success.forEach((message) => { %>
+      <div class="alert alert-success" role="alert"><%= message %></div>
+    <% }) %>
+    <% flash.error.forEach((message) => { %>
+      <div class="alert alert-danger" role="alert"><%= message %></div>
+    <% }) %>
+  </div>

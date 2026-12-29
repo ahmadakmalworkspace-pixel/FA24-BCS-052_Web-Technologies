@@ -21,11 +21,17 @@
           <li>Status: <%= product.stock > 0 ? 'In stock' : 'Out of stock' %></li>
         </ul>
 
-        <div class="mb-3">
-          <label for="qty" class="form-label">Quantity</label>
-          <input type="number" id="qty" class="form-control w-25" value="1" min="1">
-        </div>
-        <button class="btn btn-warning btn-lg">Add to Cart</button>
+        <form action="/cart/add/<%= product._id %>" method="post">
+          <div class="mb-3">
+            <label for="qty" class="form-label">Quantity</label>
+            <input type="number" id="qty" name="qty" class="form-control w-25" value="1" min="1" required>
+          </div>
+          <% if (product.stock > 0) { %>
+            <button type="submit" class="btn btn-warning btn-lg">Add to Cart</button>
+          <% } else { %>
+            <button type="submit" class="btn btn-secondary btn-lg" disabled>Out of stock</button>
+          <% } %>
+        </form>
       </div>
 
     </div>
