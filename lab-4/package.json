@@ -1,0 +1,13 @@
+{
+  "name": "lab-4-first-api",
+  "version": "1.0.0",
+  "description": "Lab 4 - a minimal Express server with one route: GET /api/products",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "license": "MIT"
+}
