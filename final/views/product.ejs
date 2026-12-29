@@ -7,24 +7,18 @@
     <div class="row mt-3">
 
       <div class="col-12 col-md-6 mb-4">
-        <img src="/images/ep-133.webp" class="big-img" alt="EP-133 K.O. II">
+        <img src="<%= product.image || '/images/no-image.svg' %>" class="big-img" alt="<%= product.name %>">
       </div>
 
       <div class="col-12 col-md-6">
-        <h1>EP–133 K.O. II</h1>
-        <p class="price fs-3">$30</p>
-        <p>
-          A powerful sampler, sequencer and composer. Record sounds around you,
-          sequence your samples and go from idea to track faster than ever.
-        </p>
+        <h1><%= product.name %></h1>
+        <p class="price fs-3">Rs. <%= product.price.toFixed(2) %></p>
+        <p><%= product.description %></p>
 
         <h2 class="fs-5">Details</h2>
         <ul>
-          <li>Built-in mic and speaker</li>
-          <li>128MB sample storage</li>
-          <li>6 built-in master FX and 12 punch-in FX</li>
-          <li>Powered by 4x AAA batteries, or via USB-C</li>
-          <li>Dimensions: 240 x 176 x 16 mm</li>
+          <li>Category: <%= product.category %></li>
+          <li>Status: <%= product.stock > 0 ? 'In stock' : 'Out of stock' %></li>
         </ul>
 
         <div class="mb-3">
