@@ -8,6 +8,7 @@ const connectDB = require('./config/db');
 const shopRoutes = require('./routes/shop');
 const cartRoutes = require('./routes/cart');
 const setLocals = require('./middleware/locals');
+const requestLogger = require('./middleware/requestLogger');
 const rules = require('./config/rules');
 const { notFound, errorHandler } = require('./middleware/errors');
 
@@ -24,6 +25,10 @@ app.set('views', path.join(__dirname, 'views'));
 app.locals.rules = rules; // lets the views read T and Q
 // Defaults, so the header can still render if an error happens early
 app.locals.flash = { success: [], error: [] };
+app.locals.cartCount = 0;
+
+// First, so that every request is timed and logged
+app.use(requestLogger);
 
 // CSS, images and Bootstrap files
 app.use(express.static(path.join(__dirname, 'public')));
